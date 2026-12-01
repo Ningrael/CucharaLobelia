@@ -49,7 +49,9 @@ import logoImg from './assets/logo-horizontal.svg';
 
 function isSamVaLentinRoute() {
   try {
-    const { pathname, search, hash } = window.location;
+    const pathname = window.location.pathname.toLowerCase();
+    const search = window.location.search.toLowerCase();
+    const hash = window.location.hash.toLowerCase();
     if (pathname.includes('sam-va-lentin') || hash.includes('sam-va-lentin')) return true;
     return new URLSearchParams(search).get('p') === 'sam-va-lentin';
   } catch (_) {
