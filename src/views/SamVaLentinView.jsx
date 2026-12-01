@@ -11,6 +11,7 @@ import '../components/sam-va-lentin/samVaLentin.css';
 const BASE = '/CucharaLobelia/sam-va-lentin-2027';
 
 export default function SamVaLentinView() {
+  const [section, setSection] = useState('home'); // 'home' | 'rosters' | 'rules' | 'signup' | 'doubles'
   const [lang, setLang] = useState(() => {
     try {
       const saved = localStorage.getItem('sam_valentin_lang');
@@ -28,51 +29,66 @@ export default function SamVaLentinView() {
     } catch (_) {}
   }, [lang, t.metaTitle]);
 
-  return (
-    <div className="sam-page">
-      <header className="sam-topbar">
-        <div className="sam-topbar-inner">
-          <div className="sam-brand">
-            <img src={`${BASE}/tessen-logo.png`} alt="Asociación Tessen" />
-            <span className="sam-brand-text">{t.organizerBadge}</span>
-          </div>
+  const navigateTo = (nextSection) => {
+    setSection(nextSection);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-          <div className="sam-lang-switch" role="group" aria-label="Idioma">
-            {[
-              { code: 'es', label: 'ES' },
-              { code: 'ca', label: 'CAT' },
-              { code: 'en', label: 'EN' }
-            ].map((item) => (
-              <button
-                key={item.code}
-                type="button"
-                className={`sam-lang-btn ${lang === item.code ? 'active' : ''}`}
-                onClick={() => setLang(item.code)}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
+  const navItems = [
+    { id: 'home', label: t.nav.home, icon: '🏠' },
+    { id: 'rosters', label: t.nav.rosters, icon: '🛡️' },
+    { id: 'rules', label: t.nav.rules, icon: '📜' },
+    { id: 'signup', label: t.nav.signup, icon: '📝' },
+    { id: 'doubles', label: t.nav.doubles, icon: '⚔️' }
+  ];
+
+  return (
+    <div className="app-container">
+      <header className="app-header">
+        <div className="sam-header-brand" onClick={() => navigateTo('home')}>
+          <img src={`${BASE}/tessen-logo.png`} alt="Asociación Tessen" />
+          <span className="sam-header-brand-text">{t.organizerBadge}</span>
         </div>
 
-        <nav className="sam-quicknav" aria-label="Secciones del torneo">
-          <a href="#sam-info">{t.nav.info}</a>
-          <a href="#sam-signup">{t.nav.signup}</a>
-          <a href="#sam-rules">{t.nav.rules}</a>
-          <a href="#sam-doubles">{t.nav.doubles}</a>
-          <a href="#sam-rosters">{t.nav.rosters}</a>
-        </nav>
+        <div className="sam-lang-pills" role="group" aria-label="Idioma">
+          {[
+            { code: 'es', label: 'ES' },
+            { code: 'ca', label: 'CAT' },
+            { code: 'en', label: 'EN' }
+          ].map((item) => (
+            <button
+              key={item.code}
+              type="button"
+              className={`sam-lang-pill ${lang === item.code ? 'active' : ''}`}
+              onClick={() => setLang(item.code)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </header>
 
-      <main className="sam-main">
-        <SamHeroSection t={t} onPrintPdf={() => window.print()} />
-        <SamVenueAndSignup t={t} config={SAM_EVENT_CONFIG} />
-        <SamRulesTabs t={t} scenariosUrl={SAM_EVENT_CONFIG.scenariosUrl} />
-        <SamDoublesInfographics t={t} />
-        <SamRostersShowcase t={t} />
+      <main role="main">
+        {section === 'home' && <SamHeroSection t={t} onNavigate={navigateTo} />}
+        {section === 'rosters' && <SamRostersShowcase t={t} lang={lang} />}
+        {section === 'rules' && <SamRulesTabs t={t} rulesPdfUrl={SAM_EVENT_CONFIG.rulesPdfUrl} lang={lang} />}
+        {section === 'signup' && <SamVenueAndSignup t={t} config={SAM_EVENT_CONFIG} />}
+        {section === 'doubles' && <SamDoublesInfographics t={t} scenariosUrl={SAM_EVENT_CONFIG.scenariosUrl} />}
       </main>
 
-      <footer className="sam-footer">{t.footerText}</footer>
+      <nav className="mobile-navbar" role="navigation">
+        {navItems.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            className={`navbar-item ${section === item.id ? 'active' : ''}`}
+            onClick={() => navigateTo(item.id)}
+          >
+            <span style={{ fontSize: '1.15rem', lineHeight: 1 }}>{item.icon}</span>
+            <span>{item.label}</span>
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }
