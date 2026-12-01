@@ -43,30 +43,41 @@ export default function SamVaLentinView() {
   ];
 
   return (
-    <div className="app-container">
-      <header className="app-header">
-        <div className="sam-header-brand" onClick={() => navigateTo('home')}>
-          <img src={`${BASE}/tessen-logo.png`} alt="Asociación Tessen" />
-          <span className="sam-header-brand-text">{t.organizerBadge}</span>
-        </div>
+    <div className="sam-theme-bg">
+      <div className="app-container">
+        <header className="app-header">
+          <div className="sam-header-brand" onClick={() => navigateTo('home')}>
+            <img src={`${BASE}/tessen-logo.png`} alt="Asociación Tessen" />
+            <span className="sam-header-brand-text">{t.organizerBadge}</span>
+          </div>
 
-        <div className="sam-lang-pills" role="group" aria-label="Idioma">
-          {[
-            { code: 'es', label: 'ES' },
-            { code: 'ca', label: 'CAT' },
-            { code: 'en', label: 'EN' }
-          ].map((item) => (
-            <button
-              key={item.code}
-              type="button"
-              className={`sam-lang-pill ${lang === item.code ? 'active' : ''}`}
-              onClick={() => setLang(item.code)}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <a
+              href="/CucharaLobelia/"
+              className="btn btn-primary btn-small"
+              style={{ minHeight: '30px', padding: '4px 10px', fontSize: '0.72rem', whiteSpace: 'nowrap' }}
             >
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </header>
+              🥄 {t.backToAppBtn}
+            </a>
+
+            <div className="sam-lang-pills" role="group" aria-label="Idioma">
+              {[
+                { code: 'es', label: 'ES' },
+                { code: 'ca', label: 'CAT' },
+                { code: 'en', label: 'EN' }
+              ].map((item) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  className={`sam-lang-pill ${lang === item.code ? 'active' : ''}`}
+                  onClick={() => setLang(item.code)}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </header>
 
       <main role="main">
         {section === 'home' && <SamHeroSection t={t} onNavigate={navigateTo} />}
@@ -89,6 +100,7 @@ export default function SamVaLentinView() {
           </button>
         ))}
       </nav>
+      </div>
     </div>
   );
 }

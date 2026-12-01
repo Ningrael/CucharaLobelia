@@ -1,6 +1,12 @@
 /* src/components/sam-va-lentin/samVaLentin.css */
 /* Usa las variables, tipografías (Cinzel + Outfit) y tarjetas de La Cuchara de Lobelia (index.css) */
 
+.sam-theme-bg {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(155deg, #421814 0%, #261a0e 42%, #110d09 100%);
+}
+
 .sam-header-brand {
   display: flex;
   align-items: center;
