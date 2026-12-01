@@ -1,12 +1,52 @@
-import React from 'react';
 import HitsDisplay from '../components/HitsDisplay';
 import AiRulesWidget from '../components/AiRulesWidget';
 
 export default function Home({ setView, onOpenAbout, onOpenLegal, onOpenBugReport, onShareApp, lang, translations, user, profile, onOpenAuthModal }) {
   const t = translations[lang] || translations['es'];
+  const showSamBanner = new Date() <= new Date('2027-02-22T00:00:00+01:00');
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', width: '100%' }}>
+      {/* Banner Promocional Compacto: 3º Torneo de Parejas Sam Va Lentín 2027 */}
+      {showSamBanner && (
+        <a
+          href="/CucharaLobelia/sam-va-lentin"
+          className="hero-card-highlight"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '12px 16px',
+            borderRadius: '16px',
+            textDecoration: 'none',
+            background: 'linear-gradient(135deg, rgba(35, 28, 16, 0.92) 0%, rgba(12, 20, 14, 0.96) 100%)',
+            animation: 'glowBorder 3s infinite ease-in-out',
+            gap: '12px'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+            <img
+              src="/CucharaLobelia/sam-va-lentin-2027/logo-sam-anillo.png"
+              alt="Sam Va Lentín 2027"
+              style={{ width: '44px', height: '44px', objectFit: 'contain', flexShrink: 0, filter: 'drop-shadow(0 0 6px var(--gold-glow))' }}
+            />
+            <div style={{ minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                <h4 style={{ margin: 0, fontSize: '0.95rem', color: 'var(--gold-primary)', fontFamily: 'var(--font-title)', letterSpacing: '0.4px' }}>
+                  {lang === 'es' ? '3º Torneo de Parejas Sam Va Lentín 2027' : '3rd Sam Va Lentín Doubles Tournament 2027'}
+                </h4>
+              </div>
+              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'block', marginTop: '2px' }}>
+                {lang === 'es'
+                  ? '21 Feb · Gavà (Tessen) · 20 parejas · Inscripciones abiertas'
+                  : 'Feb 21 · Gavà (Tessen) · 20 teams · Registration open'}
+              </span>
+            </div>
+          </div>
+          <span style={{ color: 'var(--gold-primary)', fontSize: '1.2rem', fontWeight: 'bold', flexShrink: 0 }}>➔</span>
+        </a>
+      )}
+
       {/* Selector Rápido Compacto de Secciones (Misiones & Liga) */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '12px', width: '100%' }}>
         {/* Banner Compacto: Misiones */}
