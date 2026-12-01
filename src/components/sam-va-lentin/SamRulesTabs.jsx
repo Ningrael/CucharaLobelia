@@ -7,7 +7,19 @@ import { decodeBizumPhone } from '../../data/samVaLentin2027.i18n';
 export default function SamRulesTabs({ t, rulesPdfUrl, lang }) {
   const [isPdfOpen, setIsPdfOpen] = useState(false);
   const [revealedPhone, setRevealedPhone] = useState('');
+  const [copiedPhone, setCopiedPhone] = useState(false);
   const [showFloatBtn, setShowFloatBtn] = useState(false);
+
+  const handleCopyPhone = async () => {
+    const phone = decodeBizumPhone().replace(/\s+/g, '');
+    try {
+      await navigator.clipboard.writeText(phone);
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2200);
+    } catch (_) {
+      setCopiedPhone(false);
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setShowFloatBtn(window.scrollY > 280);
@@ -68,7 +80,17 @@ export default function SamRulesTabs({ t, rulesPdfUrl, lang }) {
                       {t.revealPhoneBtn}
                     </button>
                   ) : (
-                    <strong style={{ color: 'var(--gold-hover)' }}>{revealedPhone}</strong>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                      <strong style={{ color: 'var(--gold-hover)' }}>{revealedPhone}</strong>
+                      <button
+                        type="button"
+                        className="btn btn-small"
+                        style={{ minHeight: '26px', padding: '2px 8px', fontSize: '0.72rem' }}
+                        onClick={handleCopyPhone}
+                      >
+                        📋 {copiedPhone ? t.copiedPhoneMsg : t.copyPhoneBtn}
+                      </button>
+                    </span>
                   )}
                 </span>
               )}

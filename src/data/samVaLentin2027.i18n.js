@@ -5,7 +5,7 @@ export const SAM_EVENT_CONFIG = {
   mapsUrl: 'https://maps.app.goo.gl/bZ5RPMztxMeBDyaw5',
   // Almacenado como códigos ASCII para no exponer el teléfono en texto plano a scrapers/bots
   bizumCodes: [54, 49, 51, 32, 48, 49, 56, 32, 54, 48, 57],
-  amonsulUrl: 'https://amonsul.netlify.app/mis-partidas',
+  amonsulUrl: 'https://amonsul.netlify.app/detalle-evento/1321',
   scenariosUrl: 'https://ningrael.github.io/CucharaLobelia',
   rulesPdfUrl: '/CucharaLobelia/sam-va-lentin-2027/Bases_Sam_Va_Lentin_2027.pdf'
 };
