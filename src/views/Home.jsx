@@ -54,7 +54,7 @@ export default function Home({ setView, onOpenAbout, onOpenLegal, onOpenBugRepor
                 borderRadius: '999px',
                 marginBottom: '4px'
               }}>
-                {lang === 'es' ? 'EVENTO INVITADO · GAVÀ' : 'FEATURED EVENT · GAVÀ'}
+                {lang === 'es' ? 'EVENTO INVITADO · BARCELONA' : 'FEATURED EVENT · BARCELONA'}
               </span>
               <h4 style={{ margin: 0, fontSize: '0.9rem', color: '#f6e29b', fontFamily: 'var(--font-title)', lineHeight: 1.2 }}>
                 {lang === 'es' ? '3º Torneo de Parejas Sam Va Lentín' : '3rd Sam Va Lentín Doubles'}
