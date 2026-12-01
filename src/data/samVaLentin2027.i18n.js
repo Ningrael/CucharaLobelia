@@ -18,7 +18,8 @@ export const SAM_TRANSLATIONS = {
   es: {
     metaTitle: '3º Torneo de Parejas Sam Va Lentín (2027) — Asociación Tessen',
     organizerBadge: 'Asociación Tessen · Gavà',
-    backToAppBtn: 'Ir a la App',
+    appCardTitle: 'Herramientas de Juego y Escenarios',
+    appCardDesc: 'Misiones 2vs2, calculadora de dados, ligas y referí de reglas',
     heroTitle: '3º Torneo de Parejas Sam Va Lentín',
     heroSubtitle: '21 de febrero de 2027 · Asociación Tessen (Gavà, Barcelona)',
     heroMeta: '2 fuerzas de 400 pts · 20 Parejas (10 Luz / 10 Oscuridad) + 2 Comodines · Cierre: 30 Ene 2027',
@@ -183,7 +184,8 @@ export const SAM_TRANSLATIONS = {
   ca: {
     metaTitle: '3r Torneig de Parelles Sam Va Lentín (2027) — Associació Tessen',
     organizerBadge: 'Associació Tessen · Gavà',
-    backToAppBtn: 'Anar a l’App',
+    appCardTitle: 'Eines de Joc i Escenaris',
+    appCardDesc: 'Missions 2vs2, calculadora de daus, lligues i àrbitre de regles',
     heroTitle: '3r Torneig de Parelles Sam Va Lentín',
     heroSubtitle: '21 de febrer de 2027 · Associació Tessen (Gavà, Barcelona)',
     heroMeta: '2 forces de 400 pts · 20 Parelles (10 Llum / 10 Foscor) + 2 Comodins · Tancament: 30 Gen 2027',
@@ -348,7 +350,8 @@ export const SAM_TRANSLATIONS = {
   en: {
     metaTitle: '3rd Sam Va Lentín Doubles Tournament (2027) — Asociación Tessen',
     organizerBadge: 'Asociación Tessen · Gavà',
-    backToAppBtn: 'Go to App',
+    appCardTitle: 'Game Tools & Scenarios',
+    appCardDesc: '2v2 missions, dice calculator, leagues & rules referee',
     heroTitle: '3rd Sam Va Lentín Doubles Tournament',
     heroSubtitle: 'February 21, 2027 · Asociación Tessen (Gavà, Barcelona)',
     heroMeta: '2 × 400 pts forces · 20 Teams (10 Good / 10 Evil) + 2 Wildcards · Deadline: Jan 30, 2027',

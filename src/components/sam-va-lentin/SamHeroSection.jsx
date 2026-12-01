@@ -77,6 +77,36 @@ export default function SamHeroSection({ t, onNavigate }) {
         🖼️ {t.viewFlyer}
       </button>
 
+      {/* Tarjeta separada al pie para acceder a la App Principal */}
+      <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '14px', marginTop: '4px' }}>
+        <a
+          href="/CucharaLobelia/"
+          className="glass-card"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '14px 16px',
+            textDecoration: 'none',
+            border: '1px solid rgba(203, 161, 53, 0.35)',
+            gap: '12px'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <span style={{ fontSize: '1.6rem' }}>🎲</span>
+            <div>
+              <div style={{ fontFamily: 'var(--font-title)', fontSize: '0.9rem', fontWeight: 700, color: 'var(--gold-primary)' }}>
+                {t.appCardTitle}
+              </div>
+              <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
+                {t.appCardDesc}
+              </div>
+            </div>
+          </div>
+          <span style={{ color: 'var(--gold-primary)', fontSize: '1.15rem', fontWeight: 'bold' }}>➔</span>
+        </a>
+      </div>
+
       <Modal isOpen={isFlyerOpen} onClose={() => setIsFlyerOpen(false)} title={t.heroTitle}>
         <div style={{ textAlign: 'center' }}>
           <img

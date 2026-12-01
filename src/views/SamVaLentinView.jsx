@@ -51,31 +51,21 @@ export default function SamVaLentinView() {
             <span className="sam-header-brand-text">{t.organizerBadge}</span>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <a
-              href="/CucharaLobelia/"
-              className="btn btn-primary btn-small"
-              style={{ minHeight: '30px', padding: '4px 10px', fontSize: '0.72rem', whiteSpace: 'nowrap' }}
-            >
-              🥄 {t.backToAppBtn}
-            </a>
-
-            <div className="sam-lang-pills" role="group" aria-label="Idioma">
-              {[
-                { code: 'es', label: 'ES' },
-                { code: 'ca', label: 'CAT' },
-                { code: 'en', label: 'EN' }
-              ].map((item) => (
-                <button
-                  key={item.code}
-                  type="button"
-                  className={`sam-lang-pill ${lang === item.code ? 'active' : ''}`}
-                  onClick={() => setLang(item.code)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+          <div className="sam-lang-pills" role="group" aria-label="Idioma">
+            {[
+              { code: 'es', label: 'ES' },
+              { code: 'ca', label: 'CAT' },
+              { code: 'en', label: 'EN' }
+            ].map((item) => (
+              <button
+                key={item.code}
+                type="button"
+                className={`sam-lang-pill ${lang === item.code ? 'active' : ''}`}
+                onClick={() => setLang(item.code)}
+              >
+                {item.label}
+              </button>
+            ))}
           </div>
         </header>
 
