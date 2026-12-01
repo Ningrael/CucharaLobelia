@@ -1,7 +1,8 @@
 // src/App.jsx
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import Modal from './components/Modal';
+import { escapeHtml, compressScreenshotFile, syncPrivatePlayerData } from './components/app/appSecurityHelpers';
 
 // Firebase & Auth
 import { auth, db } from './utils/firebase';
@@ -18,9 +19,9 @@ import {
   GoogleAuthProvider,
   signInWithPopup
 } from 'firebase/auth';
-import UserManagement from './components/UserManagement';
-import AppConfig from './components/AppConfig';
-import AnalyticsDashboard from './components/AnalyticsDashboard';
+const UserManagement = lazy(() => import('./components/UserManagement'));
+const AppConfig = lazy(() => import('./components/AppConfig'));
+const AnalyticsDashboard = lazy(() => import('./components/AnalyticsDashboard'));
 import { initSessionTracking, updateSessionUser, trackFeature } from './utils/analyticsTracker';
 import { 
   doc, 
@@ -37,21 +38,24 @@ import {
   orderBy
 } from 'firebase/firestore';
 
-// Factions
-import {
-  LIGHT_FACTIONS,
-  LIGHT_FACTIONS_LEGEND,
-  DARK_FACTIONS,
-  DARK_FACTIONS_LEGEND
-} from './utils/factions';
-
 // Importar Vistas
 import Home from './views/Home';
 import Calculator from './views/Calculator';
 import Missions from './views/Missions';
 import Calendar from './views/Calendar';
-import League from './views/League';
+const League = lazy(() => import('./views/League'));
+const SamVaLentinView = lazy(() => import('./views/SamVaLentinView'));
 import logoImg from './assets/logo-horizontal.svg';
+
+function isSamVaLentinRoute() {
+  try {
+    const { pathname, search, hash } = window.location;
+    if (pathname.includes('sam-va-lentin') || hash.includes('sam-va-lentin')) return true;
+    return new URLSearchParams(search).get('p') === 'sam-va-lentin';
+  } catch (_) {
+    return false;
+  }
+}
 
 // Importar Traducciones
 import translations from './i18n/translations.json';
@@ -60,6 +64,24 @@ import { subscribeToAppConfig } from './utils/geminiRulesAi';
 const ADMIN_USERNAMES = ['matias', 'admin'];
 
 export default function App() {
+  const [isSamRoute] = useState(() => {
+    const active = isSamVaLentinRoute();
+    if (active) {
+      try {
+        window.history.replaceState(null, '', '/CucharaLobelia/sam-va-lentin');
+      } catch (_) {}
+    }
+    return active;
+  });
+
+  if (isSamRoute) {
+    return (
+      <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0f0d0a', color: '#e0b341', display: 'grid', placeItems: 'center' }}>⏳</div>}>
+        <SamVaLentinView />
+      </Suspense>
+    );
+  }
+
   // 1. Estado de Navegación ('home', 'missions', 'calculator', 'calendar', 'league')
   const [currentView, setView] = useState('home');
 
@@ -168,14 +190,10 @@ export default function App() {
         url: window.location.href
       };
 
-      // Convert screenshot to base64 data URL if provided
+      // Convert and compress screenshot to safe JPEG base64 data URL (<250 KB) if provided
       let screenshotData = null;
       if (bugReportScreenshot) {
-        screenshotData = await new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve(reader.result);
-          reader.readAsDataURL(bugReportScreenshot);
-        });
+        screenshotData = await compressScreenshotFile(bugReportScreenshot);
       }
 
       const reportData = {
@@ -329,7 +347,7 @@ export default function App() {
   // Inicializar tracking de sesión anónima / usuario y tiempo de permanencia
   useEffect(() => {
     initSessionTracking(user, profile, lang);
-  }, []);
+  }, [user, profile, lang]);
 
   // Actualizar sesión cuando el usuario se loguea o cambia su perfil
   useEffect(() => {
@@ -418,12 +436,16 @@ export default function App() {
     }
   }, [isAuthModalOpen]);
 
-  // Estados y método para Alertas con modal premium
+  // Estados y método para Alertas con modal premium (soporta 1 o 2 argumentos)
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false);
   const [alertModalMessage, setAlertModalMessage] = useState('');
 
-  const showAlert = (message) => {
-    setAlertModalMessage(message);
+  const showAlert = (messageOrTitle, optionalSecondMessage) => {
+    const finalMessage =
+      typeof optionalSecondMessage === 'string' && optionalSecondMessage
+        ? `${messageOrTitle}: ${optionalSecondMessage}`
+        : messageOrTitle;
+    setAlertModalMessage(finalMessage);
     setIsAlertModalOpen(true);
   };
 
@@ -431,16 +453,23 @@ export default function App() {
     showAlert(message);
   };
 
-  // Estados y método para Confirmaciones con modal premium
+  // Estados y método para Confirmaciones con modal premium (soporta 2 o 3 argumentos)
   const [isConfirmModalOpen, setIsConfirmModalOpen] = useState(false);
   const [confirmModalMessage, setConfirmModalMessage] = useState('');
   const [confirmModalOnConfirm, setConfirmModalOnConfirm] = useState(null);
 
-  const showConfirm = (message, onConfirmCallback) => {
-    setConfirmModalMessage(message);
-    setConfirmModalOnConfirm(() => onConfirmCallback);
+  const showConfirm = (messageOrTitle, callbackOrMessage, optionalThirdCallback) => {
+    if (typeof optionalThirdCallback === 'function') {
+      setConfirmModalMessage(`${messageOrTitle}\n\n${callbackOrMessage}`);
+      setConfirmModalOnConfirm(() => optionalThirdCallback);
+    } else {
+      setConfirmModalMessage(messageOrTitle);
+      setConfirmModalOnConfirm(() => callbackOrMessage);
+    }
     setIsConfirmModalOpen(true);
   };
+
+  const isRegisteringRef = useRef(false);
 
   // Escucha del estado de autenticación
   useEffect(() => {
@@ -535,8 +564,8 @@ export default function App() {
                 console.warn("Failed to auto-fix profile fields:", err.message);
               }
             }
-          } else {
-            // New user without a profile doc in Firestore yet
+          } else if (docSnap && !docSnap.exists() && !isRegisteringRef.current) {
+            // New user confirmed without a profile doc in Firestore yet
             const isGoogleProvider = currentUser.providerData?.some(p => p.providerId === 'google.com');
             const baseName = currentUser.displayName || currentUser.email?.split('@')[0] || 'Jugador';
             const cleanUsername = (currentUser.email?.split('@')[0] || baseName).replace(/[^a-zA-Z0-9_]/g, '_');
@@ -565,7 +594,7 @@ export default function App() {
             };
 
             try {
-              await setDoc(docRef, defaultProfile);
+              await setDoc(docRef, defaultProfile, { merge: true });
               setProfile(defaultProfile);
               setIsAdmin(defaultProfile.isAdmin);
             } catch (setErr) {
@@ -592,7 +621,7 @@ export default function App() {
     });
 
     return () => unsubscribe();
-  }, []);
+  }, [lang]);
 
   // Escuchar chats en tiempo real y calcular unreadCount
   useEffect(() => {
@@ -768,6 +797,11 @@ export default function App() {
            const senderUsername = profile.username || user.email.split('@')[0];
            const recipientNick = recipientData.name || recipientData.email.split('@')[0];
 
+           const safeRecipientNick = escapeHtml(recipientNick);
+           const safeSenderNick = escapeHtml(senderNick);
+           const safeSenderUsername = escapeHtml(senderUsername);
+           const safeMessageHtml = escapeHtml(messageText);
+
            await addDoc(collection(db, "mail"), {
              to: recipientData.email,
              recipientUid: recipientUid,
@@ -778,10 +812,10 @@ export default function App() {
                  : `Hello ${recipientNick},\n\nYou have received a new private message from ${senderNick} (@${senderUsername}) on La Cuchara de Lobelia MESBG Companion.\n\nMessage:\n"${messageText}"\n\nYou can reply by entering the web: ${window.location.origin}\n\nBest regards,\nLa Cuchara de Lobelia`,
                html: `<div style="font-family: sans-serif; padding: 20px; background-color: #112114; color: #fff; border-radius: 8px; border: 1px solid #cba135;">
                         <h2 style="color: #cba135; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; margin-top: 0;">La Cuchara de Lobelia MESBG</h2>
-                        <p>${lang === 'es' ? `Hola <strong>${recipientNick}</strong>,` : `Hello <strong>${recipientNick}</strong>,`}</p>
-                        <p>${lang === 'es' ? `Has recibido un nuevo mensaje privado de <strong>${senderNick}</strong> (@${senderUsername}):` : `You have received a new private message from <strong>${senderNick}</strong> (@${senderUsername}):`}</p>
+                        <p>${lang === 'es' ? `Hola <strong>${safeRecipientNick}</strong>,` : `Hello <strong>${safeRecipientNick}</strong>,`}</p>
+                        <p>${lang === 'es' ? `Has recibido un nuevo mensaje privado de <strong>${safeSenderNick}</strong> (@${safeSenderUsername}):` : `You have received a new private message from <strong>${safeSenderNick}</strong> (@${safeSenderUsername}):`}</p>
                         <blockquote style="background: rgba(0,0,0,0.3); padding: 12px; border-left: 4px solid #cba135; color: #ddd; margin: 15px 0; border-radius: 4px; font-style: italic;">
-                          "${messageText}"
+                          "${safeMessageHtml}"
                         </blockquote>
                         <p><a href="${window.location.origin}" style="display: inline-block; background: #cba135; color: #000; font-weight: bold; text-decoration: none; padding: 10px 18px; border-radius: 4px; margin-top: 10px;">${lang === 'es' ? '👉 Responder en la Web' : '👉 Reply on Web'}</a></p>
                         <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;" />
@@ -881,6 +915,7 @@ export default function App() {
         );
       }
     } catch (err) {
+      isRegisteringRef.current = false;
       console.error(err);
       alert(lang === 'es' ? "Error al actualizar: " + err.message : "Error refreshing: " + err.message);
     }
@@ -896,6 +931,7 @@ export default function App() {
           : "Verification email resent. Please check your inbox."
       );
     } catch (err) {
+      isRegisteringRef.current = false;
       console.error(err);
       alert(lang === 'es' ? "Error al reenviar: " + err.message : "Error resending: " + err.message);
     }
@@ -960,6 +996,7 @@ export default function App() {
       };
       
       await updateDoc(docRef, updatedFields);
+      await syncPrivatePlayerData(db, user.uid, updatedFields);
       
       // Actualizar perfil local
       setProfile(prev => ({
@@ -978,6 +1015,7 @@ export default function App() {
       );
       setProfileTab('view');
     } catch (err) {
+      isRegisteringRef.current = false;
       console.error(err);
       alert(lang === 'es' ? `Error al actualizar perfil: ${err.message}` : `Error updating profile: ${err.message}`);
     }
@@ -1005,6 +1043,7 @@ export default function App() {
       setConfirmNewPasswordInput('');
       setProfileTab('view');
     } catch (err) {
+      isRegisteringRef.current = false;
       console.error(err);
       if (err.code === 'auth/requires-recent-login') {
         alert(
@@ -1028,7 +1067,7 @@ export default function App() {
     }
     setIsSubmittingAuth(true);
     const input = usernameInput.trim().toLowerCase();
-    let email = '';
+    let email;
     
     try {
       if (input.includes('@')) {
@@ -1051,6 +1090,7 @@ export default function App() {
       setPasswordInput('');
       setIsAuthModalOpen(false);
     } catch (err) {
+      isRegisteringRef.current = false;
       console.error(err);
       alert(lang === 'es' ? "Nombre de usuario o contraseña incorrectos." : "Incorrect username or password.");
     }
@@ -1074,6 +1114,7 @@ export default function App() {
       setForgotPasswordEmail('');
       setAuthMode('login');
     } catch (err) {
+      isRegisteringRef.current = false;
       console.error(err);
       alert(
         lang === 'es'
@@ -1109,7 +1150,8 @@ export default function App() {
         return;
       }
 
-      // Crear usuario en Firebase Auth con email real
+      // Crear usuario en Firebase Auth con email real (bloqueando creación prematura en onAuthStateChanged)
+      isRegisteringRef.current = true;
       const cred = await createUserWithEmailAndPassword(auth, realEmail, passwordInput);
 
       // Enviar correo de verificación
@@ -1142,7 +1184,9 @@ export default function App() {
         createdAt: new Date().toISOString()
       };
 
-      await setDoc(doc(db, "players", cred.user.uid), newProfile);
+      await setDoc(doc(db, "players", cred.user.uid), newProfile, { merge: true });
+      await syncPrivatePlayerData(db, cred.user.uid, newProfile);
+      isRegisteringRef.current = false;
       setProfile(newProfile);
       setIsAdmin(newProfile.isAdmin);
 
@@ -1160,6 +1204,7 @@ export default function App() {
           : "Registration successful. A verification email has been sent. ⚠️ Check your SPAM folder if you don't see it in your inbox (sender: noreply@mesbg-liga.firebaseapp.com). Please verify your account to join leagues."
       );
     } catch (err) {
+      isRegisteringRef.current = false;
       console.error(err);
       if (err.code === 'auth/email-already-in-use' || err.message?.includes('email-already-in-use')) {
         alert(
@@ -1241,7 +1286,7 @@ export default function App() {
         email: currentUser.email || emailInput.trim(),
         phone: phoneInput.trim(),
         location: locationInput.trim(),
-        status: 'approved',
+        status: 'pending',
         isAdmin: isMatias || ADMIN_USERNAMES.includes(sanitizedUsername),
         isSuperAdmin: isMatias,
         points: 0,
@@ -1257,7 +1302,8 @@ export default function App() {
         createdAt: new Date().toISOString()
       };
 
-      await setDoc(doc(db, "players", currentUser.uid), newProfile);
+      await setDoc(doc(db, "players", currentUser.uid), newProfile, { merge: true });
+      await syncPrivatePlayerData(db, currentUser.uid, newProfile);
       setProfile(newProfile);
       setIsAdmin(newProfile.isAdmin);
 
@@ -1274,6 +1320,7 @@ export default function App() {
           : "Registration successful! Your Google account has been linked."
       );
     } catch (err) {
+      isRegisteringRef.current = false;
       console.error(err);
       alert(lang === 'es' ? `Error al completar registro: ${err.message}` : `Registration error: ${err.message}`);
     }
@@ -1375,19 +1422,21 @@ export default function App() {
         return <Calendar lang={lang} translations={translations} />;
       case 'league':
         return (
-          <League 
-            lang={lang} 
-            translations={translations} 
-            user={user}
-            profile={profile}
-            isAdmin={isAdmin}
-            authLoading={authLoading}
-            onOpenAuthModal={() => {
-              setAuthMode('login');
-              setIsAuthModalOpen(true);
-            }}
-            onStartChat={handleStartChat}
-          />
+          <Suspense fallback={<div style={{ textAlign: 'center', padding: '40px', color: 'var(--text-secondary)' }}>⏳</div>}>
+            <League 
+              lang={lang} 
+              translations={translations} 
+              user={user}
+              profile={profile}
+              isAdmin={isAdmin}
+              authLoading={authLoading}
+              onOpenAuthModal={() => {
+                setAuthMode('login');
+                setIsAuthModalOpen(true);
+              }}
+              onStartChat={handleStartChat}
+            />
+          </Suspense>
         );
       default:
         return (
@@ -2004,31 +2053,36 @@ export default function App() {
             )}
 
             {profileTab === 'admin_analytics' && isAdmin && (
-              <AnalyticsDashboard
-                lang={lang}
-                showAlert={showAlert}
-                showConfirm={showConfirm}
-              />
+              <Suspense fallback={<div style={{ textAlign: 'center', padding: '20px' }}>⏳</div>}>
+                <AnalyticsDashboard
+                  lang={lang}
+                  showAlert={showAlert}
+                  showConfirm={showConfirm}
+                />
+              </Suspense>
             )}
 
             {profileTab === 'admin_users' && isAdmin && (
-              <UserManagement 
-                lang={lang} 
-                currentUserId={user.uid}
-                currentUsername={profile?.username}
-                showAlert={showAlert}
-                showConfirm={showConfirm}
-              />
+              <Suspense fallback={<div style={{ textAlign: 'center', padding: '20px' }}>⏳</div>}>
+                <UserManagement 
+                  lang={lang} 
+                  currentUserId={user.uid}
+                  showAlert={showAlert}
+                  showConfirm={showConfirm}
+                />
+              </Suspense>
             )}
 
             {profileTab === 'admin_config' && isAdmin && (
-              <AppConfig
-                lang={lang}
-                showAlert={showAlert}
-                showConfirm={showConfirm}
-                currentUser={user}
-                profile={profile}
-              />
+              <Suspense fallback={<div style={{ textAlign: 'center', padding: '20px' }}>⏳</div>}>
+                <AppConfig
+                  lang={lang}
+                  showAlert={showAlert}
+                  showConfirm={showConfirm}
+                  currentUser={user}
+                  profile={profile}
+                />
+              </Suspense>
             )}
           </div>
         ) : (

@@ -1,0 +1,318 @@
+/* src/components/sam-va-lentin/samVaLentin.css */
+@font-face {
+  font-family: 'Ringbearer';
+  src: url('/CucharaLobelia/sam-va-lentin-2027/RINGM___.TTF') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.sam-page {
+  --sam-bg: #0f0d0a;
+  --sam-surface: rgba(24, 20, 15, 0.9);
+  --sam-surface-soft: rgba(34, 28, 20, 0.72);
+  --sam-gold: #e0b341;
+  --sam-gold-soft: rgba(224, 179, 65, 0.25);
+  --sam-tessen: #c81d25;
+  --sam-text: #f6efe2;
+  --sam-muted: #c2b59b;
+  --sam-luz: #f0c95c;
+  --sam-oscuridad: #e05a47;
+  --sam-comodin: #8eb8e5;
+
+  min-height: 100vh;
+  width: 100%;
+  background: radial-gradient(circle at top center, #251d12 0%, var(--sam-bg) 65%);
+  color: var(--sam-text);
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  padding-bottom: 56px;
+}
+
+.sam-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(12px);
+  background: rgba(15, 13, 10, 0.9);
+  border-bottom: 1px solid rgba(224, 179, 65, 0.25);
+}
+
+.sam-topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sam-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sam-brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.sam-brand-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--sam-gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sam-lang-switch {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(224, 179, 65, 0.3);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.sam-lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--sam-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sam-lang-btn.active {
+  background: var(--sam-gold);
+  color: #16120c;
+}
+
+.sam-quicknav {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 16px 10px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sam-quicknav::-webkit-scrollbar {
+  display: none;
+}
+
+.sam-quicknav a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  color: var(--sam-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sam-quicknav a:hover {
+  border-color: var(--sam-gold);
+  color: var(--sam-gold);
+}
+
+.sam-main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.sam-hero {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(224, 179, 65, 0.35);
+  background: var(--sam-surface);
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.sam-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/CucharaLobelia/sam-va-lentin-2027/fondo-trigal.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.sam-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.sam-hero-portrait {
+  width: 92px;
+  height: 92px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(224, 179, 65, 0.45)) invert(1) brightness(1.1);
+}
+
+.sam-title-epic {
+  font-family: 'Ringbearer', 'Cinzel', Georgia, serif;
+  color: var(--sam-gold);
+  font-size: clamp(1.85rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+}
+
+.sam-card {
+  background: var(--sam-surface);
+  border: 1px solid rgba(224, 179, 65, 0.22);
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.sam-section-title {
+  font-family: 'Ringbearer', 'Cinzel', Georgia, serif;
+  color: var(--sam-gold);
+  font-size: 1.35rem;
+  margin-bottom: 12px;
+}
+
+.sam-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--sam-gold);
+  color: #16120c;
+  font-weight: 700;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 18px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sam-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--sam-text);
+  font-weight: 600;
+  border: 1px solid rgba(224, 179, 65, 0.35);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sam-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.sam-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.sam-stat-box {
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(224, 179, 65, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.sam-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.sam-roster-card {
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sam-roster-card.luz {
+  border-color: rgba(240, 201, 92, 0.4);
+  background: linear-gradient(145deg, rgba(240, 201, 92, 0.08), rgba(0, 0, 0, 0.35));
+}
+
+.sam-roster-card.oscuridad {
+  border-color: rgba(224, 90, 71, 0.42);
+  background: linear-gradient(145deg, rgba(224, 90, 71, 0.09), rgba(0, 0, 0, 0.35));
+}
+
+.sam-roster-card.comodin {
+  border-color: rgba(142, 184, 229, 0.5);
+  background: linear-gradient(145deg, rgba(240, 201, 92, 0.08), rgba(224, 90, 71, 0.08));
+}
+
+.sam-footer {
+  max-width: 1040px;
+  margin: 28px auto 0;
+  padding: 18px 16px;
+  text-align: center;
+  color: var(--sam-muted);
+  font-size: 0.82rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media print {
+  .sam-topbar,
+  .sam-no-print {
+    display: none !important;
+  }
+
+  .sam-page {
+    background: #ffffff !important;
+    color: #111111 !important;
+    padding-bottom: 0;
+  }
+
+  .sam-card,
+  .sam-hero,
+  .sam-roster-card {
+    background: #ffffff !important;
+    color: #111111 !important;
+    border: 1px solid #cccccc !important;
+    break-inside: avoid;
+  }
+
+  .sam-title-epic,
+  .sam-section-title {
+    color: #111111 !important;
+    text-shadow: none !important;
+  }
+}

@@ -1,20 +1,16 @@
-const CACHE_NAME = 'lobelia-pwa-v3-2026';
+const CACHE_NAME = 'lobelia-pwa-v5-2027-sam';
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.map((key) => {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(() => self.clients.claim())
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : undefined))
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
@@ -23,7 +19,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-First for navigation & all assets: always fetch fresh bundle online, fallback to cache offline
+  const url = new URL(event.request.url);
+  // No interceptar ni cachear orígenes externos (Firebase, Google APIs, Sheets) ni PDFs pesados
+  if (url.origin !== self.location.origin || url.pathname.endsWith('.pdf')) {
+    return;
+  }
+
   event.respondWith(
     fetch(event.request)
       .then((response) => {
