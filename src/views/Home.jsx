@@ -7,53 +7,79 @@ export default function Home({ setView, onOpenAbout, onOpenLegal, onOpenBugRepor
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '18px', width: '100%' }}>
-      {/* Banner Promocional Compacto: 3º Torneo de Parejas Sam Va Lentín 2027 */}
+      {/* Banner Publicitario Compacto de Evento Externo: 3º Torneo Sam Va Lentín 2027 */}
       {showSamBanner && (
         <a
           href="/CucharaLobelia/sam-va-lentin"
-          className="hero-card-highlight"
           style={{
+            position: 'relative',
+            overflow: 'hidden',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: '12px 16px',
-            borderRadius: '16px',
+            padding: '12px 14px',
+            borderRadius: '14px',
             textDecoration: 'none',
-            background: 'linear-gradient(135deg, rgba(35, 28, 16, 0.92) 0%, rgba(12, 20, 14, 0.96) 100%)',
-            animation: 'glowBorder 3s infinite ease-in-out',
-            gap: '12px'
+            background: 'linear-gradient(125deg, rgba(82, 22, 22, 0.72) 0%, rgba(44, 30, 14, 0.9) 55%, rgba(18, 16, 12, 0.96) 100%)',
+            border: '1px solid rgba(224, 179, 65, 0.65)',
+            boxShadow: '0 4px 18px rgba(0, 0, 0, 0.45)',
+            gap: '10px'
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '11px', minWidth: 0 }}>
             <img
               src="/CucharaLobelia/sam-va-lentin-2027/sam-badge.png"
               alt="Sam Va Lentín 2027"
               style={{
-                width: '50px',
-                height: '50px',
+                width: '46px',
+                height: '46px',
                 objectFit: 'contain',
                 flexShrink: 0,
-                padding: '4px',
-                borderRadius: '12px',
-                background: 'rgba(203, 161, 53, 0.1)',
-                border: '1px solid rgba(203, 161, 53, 0.35)',
-                filter: 'drop-shadow(0 0 6px var(--gold-glow))'
+                padding: '3px',
+                borderRadius: '10px',
+                background: 'rgba(0, 0, 0, 0.35)',
+                border: '1px solid rgba(224, 179, 65, 0.4)'
               }}
             />
             <div style={{ minWidth: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                <h4 style={{ margin: 0, fontSize: '0.95rem', color: 'var(--gold-primary)', fontFamily: 'var(--font-title)', letterSpacing: '0.4px' }}>
-                  {lang === 'es' ? '3º Torneo de Parejas Sam Va Lentín 2027' : '3rd Sam Va Lentín Doubles Tournament 2027'}
-                </h4>
-              </div>
-              <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', display: 'block', marginTop: '2px' }}>
+              <span style={{
+                display: 'inline-block',
+                fontSize: '0.62rem',
+                fontWeight: 800,
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase',
+                color: '#fff',
+                background: '#b71c1c',
+                padding: '2px 7px',
+                borderRadius: '999px',
+                marginBottom: '4px'
+              }}>
+                {lang === 'es' ? 'EVENTO INVITADO · GAVÀ' : 'FEATURED EVENT · GAVÀ'}
+              </span>
+              <h4 style={{ margin: 0, fontSize: '0.9rem', color: '#f6e29b', fontFamily: 'var(--font-title)', lineHeight: 1.2 }}>
+                {lang === 'es' ? '3º Torneo de Parejas Sam Va Lentín' : '3rd Sam Va Lentín Doubles'}
+              </h4>
+              <span style={{ fontSize: '0.73rem', color: '#e2d4b7', display: 'block', marginTop: '2px' }}>
                 {lang === 'es'
-                  ? '21 Feb · Gavà (Tessen) · 20 parejas · Inscripciones abiertas'
-                  : 'Feb 21 · Gavà (Tessen) · 20 teams · Registration open'}
+                  ? '21 Feb 2027 · 20 parejas · 2×400 pts'
+                  : 'Feb 21, 2027 · 20 teams · 2×400 pts'}
               </span>
             </div>
           </div>
-          <span style={{ color: 'var(--gold-primary)', fontSize: '1.2rem', fontWeight: 'bold', flexShrink: 0 }}>➔</span>
+
+          <span style={{
+            flexShrink: 0,
+            fontSize: '0.72rem',
+            fontWeight: 700,
+            fontFamily: 'var(--font-title)',
+            color: '#14100a',
+            background: 'var(--gold-primary)',
+            padding: '7px 10px',
+            borderRadius: '9px',
+            whiteSpace: 'nowrap'
+          }}>
+            {lang === 'es' ? 'Ver info ↗' : 'Details ↗'}
+          </span>
         </a>
       )}
 
