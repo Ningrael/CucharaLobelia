@@ -1,14 +1,21 @@
 // src/components/sam-va-lentin/SamVenueAndSignup.jsx
 import { useState } from 'react';
+import { decodeBizumPhone } from '../../data/samVaLentin2027.i18n';
 
 const BASE = '/CucharaLobelia/sam-va-lentin-2027';
 
 export default function SamVenueAndSignup({ t, config }) {
+  const [revealedPhone, setRevealedPhone] = useState('');
   const [copied, setCopied] = useState(false);
 
+  const handleRevealPhone = () => {
+    setRevealedPhone(decodeBizumPhone());
+  };
+
   const handleCopyPhone = async () => {
+    const phone = decodeBizumPhone().replace(/\s+/g, '');
     try {
-      await navigator.clipboard.writeText(config.bizumPhoneRaw);
+      await navigator.clipboard.writeText(phone);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch (_) {
@@ -22,30 +29,41 @@ export default function SamVenueAndSignup({ t, config }) {
         <h2 style={{ fontSize: '1.1rem', margin: 0 }}>📝 {t.signupTitle}</h2>
         <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)', margin: 0 }}>{t.signupIntro}</p>
 
+        {/* Paso 1: AmonSul */}
         <div style={{ background: 'rgba(0,0,0,0.28)', borderRadius: '10px', padding: '12px', border: 'var(--border-glass)' }}>
           <div style={{ fontFamily: 'var(--font-title)', fontWeight: 700, color: 'var(--gold-primary)', fontSize: '0.92rem' }}>
             {t.step1Title}
           </div>
-          <div style={{ fontWeight: 700, fontSize: '0.88rem', margin: '4px 0' }}>{t.step1Price}</div>
-          <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: 0 }}>{t.step1Desc}</p>
-          <button type="button" className="btn btn-small" style={{ marginTop: '10px' }} onClick={handleCopyPhone}>
-            📋 {copied ? t.copiedPhoneMsg : t.copyPhoneBtn}
-          </button>
+          <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: '4px 0 0' }}>{t.step1Desc}</p>
+          <div style={{ marginTop: '10px' }}>
+            <a href={config.amonsulUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-small">
+              {t.amonsulBtn}
+            </a>
+          </div>
         </div>
 
+        {/* Paso 2: Pago por Bizum (teléfono oculto a bots hasta clic) */}
         <div style={{ background: 'rgba(0,0,0,0.28)', borderRadius: '10px', padding: '12px', border: 'var(--border-glass)' }}>
           <div style={{ fontFamily: 'var(--font-title)', fontWeight: 700, color: 'var(--gold-primary)', fontSize: '0.92rem' }}>
             {t.step2Title}
           </div>
-          <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: '4px 0 0' }}>{t.step2Desc}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
-            <a href={config.amonsulUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-small">
-              {t.amonsulBtn}
-            </a>
-            <a href={config.listBuilderUrl} target="_blank" rel="noopener noreferrer" className="btn btn-small">
-              {t.listBuilderBtn}
-            </a>
-          </div>
+          <div style={{ fontWeight: 700, fontSize: '0.88rem', margin: '4px 0' }}>{t.step2Price}</div>
+          <p style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', margin: 0 }}>{t.step2Desc}</p>
+
+          {!revealedPhone ? (
+            <button type="button" className="btn btn-small" style={{ marginTop: '10px' }} onClick={handleRevealPhone}>
+              {t.revealPhoneBtn}
+            </button>
+          ) : (
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '10px', marginTop: '10px' }}>
+              <span style={{ fontFamily: 'var(--font-title)', fontSize: '1.05rem', fontWeight: 700, color: 'var(--gold-hover)' }}>
+                {revealedPhone}
+              </span>
+              <button type="button" className="btn btn-small" onClick={handleCopyPhone}>
+                📋 {copied ? t.copiedPhoneMsg : t.copyPhoneBtn}
+              </button>
+            </div>
+          )}
         </div>
       </article>
 

@@ -4,20 +4,18 @@ import Modal from '../Modal';
 import PdfCanvasViewer from '../PdfCanvasViewer';
 import { SAM_2027_LUZ, SAM_2027_OSCURIDAD, SAM_2027_COMODINES } from '../../data/samVaLentin2027Rosters';
 
-function RosterSquare({ item, t, onSelect }) {
+function RosterRow({ item, t, onSelect }) {
   const num = String(item.slotNumber).padStart(2, '0');
-  const title = item.teamName || `${t.slotEmptyTitle} #${num}`;
-  const sub = item.players?.length ? item.players.join(' & ') : `#${num}`;
+  const label = item.teamName || t.slotEmptyTitle;
 
   return (
     <button
       type="button"
-      className={`sam-giant-square ${item.alignment}`}
+      className={`sam-compact-row ${item.alignment}`}
       onClick={() => onSelect(item)}
     >
-      <span className="sam-giant-square-num">#{num}</span>
-      <span className="sam-giant-square-name">{title}</span>
-      <span className="sam-giant-square-sub">{sub}</span>
+      <span className="sam-compact-num">#{num}</span>
+      <span className="sam-compact-name">{label}</span>
     </button>
   );
 }
@@ -31,49 +29,46 @@ export default function SamRostersShowcase({ t, lang }) {
     : '';
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', width: '100%' }}>
-      <div className="glass-card" style={{ textAlign: 'center', padding: '16px' }}>
-        <h2 style={{ fontSize: '1.15rem', marginBottom: '6px' }}>{t.rostersTitle}</h2>
-        <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: 0 }}>
-          {t.rostersSubtitle}
-        </p>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>
+      <div style={{ textAlign: 'center' }}>
+        <h2 style={{ fontSize: '1.05rem', margin: '0 0 2px' }}>{t.rostersTitle}</h2>
+        <p style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', margin: 0 }}>{t.rostersSubtitle}</p>
       </div>
 
-      {/* 10 Cuadrados Gigantes LUZ (Izquierda) vs 10 Cuadrados Gigantes OSCURIDAD (Derecha) */}
+      {/* 10 Rectángulos de 1 renglón LUZ (izq) vs 10 OSCURIDAD (der) */}
       <div className="sam-versus-columns">
         <div>
           <div className="sam-column-header luz">{t.colLuz}</div>
-          <div className="sam-squares-stack">
+          <div className="sam-rows-stack">
             {SAM_2027_LUZ.map((item) => (
-              <RosterSquare key={item.id} item={item} t={t} onSelect={setSelectedTeam} />
+              <RosterRow key={item.id} item={item} t={t} onSelect={setSelectedTeam} />
             ))}
           </div>
         </div>
 
         <div>
           <div className="sam-column-header oscuridad">{t.colOscuridad}</div>
-          <div className="sam-squares-stack">
+          <div className="sam-rows-stack">
             {SAM_2027_OSCURIDAD.map((item) => (
-              <RosterSquare key={item.id} item={item} t={t} onSelect={setSelectedTeam} />
+              <RosterRow key={item.id} item={item} t={t} onSelect={setSelectedTeam} />
             ))}
           </div>
         </div>
       </div>
 
       {/* 2 Parejas Comodín */}
-      <div className="glass-card" style={{ padding: '14px' }}>
-        <h3 style={{ fontSize: '0.95rem', textAlign: 'center', marginBottom: '4px' }}>{t.colComodin}</h3>
-        <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', textAlign: 'center', margin: 0 }}>
-          {t.comodinDesc}
-        </p>
+      <div>
+        <div className="sam-column-header" style={{ color: 'var(--gold-primary)', background: 'rgba(203,161,53,0.1)', border: 'var(--border-gold)', marginBottom: '6px' }}>
+          {t.colComodin} · <span style={{ fontFamily: 'var(--font-body)', fontWeight: 400, fontSize: '0.72rem', color: 'var(--text-secondary)' }}>{t.comodinDesc}</span>
+        </div>
         <div className="sam-comodin-grid">
           {SAM_2027_COMODINES.map((item) => (
-            <RosterSquare key={item.id} item={item} t={t} onSelect={setSelectedTeam} />
+            <RosterRow key={item.id} item={item} t={t} onSelect={setSelectedTeam} />
           ))}
         </div>
       </div>
 
-      {/* Modal con los miembros de la pareja y botón Ver Lista (PDF) */}
+      {/* Modal con miembros y Ver Lista (PDF) */}
       <Modal isOpen={Boolean(selectedTeam)} onClose={() => setSelectedTeam(null)} title={modalTitle}>
         {selectedTeam && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
@@ -96,11 +91,7 @@ export default function SamRostersShowcase({ t, lang }) {
             )}
 
             {selectedTeam.pdfUrl ? (
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => setPdfUrl(selectedTeam.pdfUrl)}
-              >
+              <button type="button" className="btn btn-primary" onClick={() => setPdfUrl(selectedTeam.pdfUrl)}>
                 {t.modalViewPdfBtn}
               </button>
             ) : (
@@ -112,14 +103,7 @@ export default function SamRostersShowcase({ t, lang }) {
         )}
       </Modal>
 
-      {/* Visor PDF integrado de la lista */}
-      <Modal
-        isOpen={Boolean(pdfUrl)}
-        onClose={() => setPdfUrl('')}
-        title={modalTitle}
-        size="large"
-        zIndex={1100}
-      >
+      <Modal isOpen={Boolean(pdfUrl)} onClose={() => setPdfUrl('')} title={modalTitle} size="large" zIndex={1100}>
         {pdfUrl && (
           <div className="pdf-modal-container">
             <PdfCanvasViewer url={pdfUrl} lang={lang === 'en' ? 'en' : 'es'} />

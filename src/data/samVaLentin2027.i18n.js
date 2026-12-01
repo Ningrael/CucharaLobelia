@@ -3,13 +3,16 @@
 
 export const SAM_EVENT_CONFIG = {
   mapsUrl: 'https://maps.app.goo.gl/bZ5RPMztxMeBDyaw5',
-  bizumPhone: '613 018 609',
-  bizumPhoneRaw: '613018609',
+  // Almacenado como códigos ASCII para no exponer el teléfono en texto plano a scrapers/bots
+  bizumCodes: [54, 49, 51, 32, 48, 49, 56, 32, 54, 48, 57],
   amonsulUrl: 'https://amonsul.netlify.app/mis-partidas',
-  listBuilderUrl: 'https://v2024.mesbg-list-builder.com/rosters',
   scenariosUrl: 'https://ningrael.github.io/CucharaLobelia',
   rulesPdfUrl: '/CucharaLobelia/sam-va-lentin-2027/Bases_Sam_Va_Lentin_2027.pdf'
 };
+
+export function decodeBizumPhone() {
+  return String.fromCharCode(...SAM_EVENT_CONFIG.bizumCodes);
+}
 
 export const SAM_TRANSLATIONS = {
   es: {
@@ -19,20 +22,19 @@ export const SAM_TRANSLATIONS = {
     heroSubtitle: '21 de febrero de 2027 · Asociación Tessen (Gavà, Barcelona)',
     heroMeta: '2 fuerzas de 400 pts · 20 Parejas (10 Luz / 10 Oscuridad) + 2 Comodines · Cierre: 30 Ene 2027',
     homeCards: [
-      { id: 'rosters', icon: '🛡️', title: 'Parejas y Listas (Luz vs Oscuridad)', desc: '10 Luz · 10 Oscuridad · 2 Comodines' },
+      { id: 'signup', icon: '📝', title: 'Inscripción & Cómo Llegar', desc: 'AmonSul, Bizum, Google Maps y QR' },
       { id: 'rules', icon: '📜', title: 'Reglamento Oficial 2027', desc: 'Bases íntegras del torneo y descarga PDF' },
-      { id: 'signup', icon: '📝', title: 'Inscripción & Cómo Llegar', desc: 'Bizum, AmonSul, Google Maps y QR' },
-      { id: 'doubles', icon: '⚔️', title: 'Guía Reglas de Parejas (2vs2)', desc: 'Doubles Events y escenarios oficiales' }
+      { id: 'doubles', icon: '⚔️', title: 'Guía Reglas de Parejas (2vs2)', desc: 'Doubles Events y escenarios oficiales' },
+      { id: 'rosters', icon: '🛡️', title: 'Parejas y Listas (Luz vs Oscuridad)', desc: '10 Luz · 10 Oscuridad · 2 Comodines' }
     ],
     nav: {
       home: 'Inicio',
-      rosters: 'Parejas',
-      rules: 'Bases',
       signup: 'Inscripción',
-      doubles: '2vs2'
+      rules: 'Bases',
+      doubles: '2vs2',
+      rosters: 'Parejas'
     },
     viewFlyer: 'Ver cartel oficial 2027',
-    hideFlyer: 'Ocultar cartel',
     venueTitle: 'Cómo llegar a la Sede',
     venueName: 'Asociación Tessen (Gavà)',
     venueAddress: 'Rambla de Joaquim Vayreda, 31, Planta 2 · 08850 Gavà, Barcelona',
@@ -40,18 +42,20 @@ export const SAM_TRANSLATIONS = {
     qrTitle: 'Grupo de WhatsApp del Torneo',
     qrDesc: 'Escanea el código QR con tu móvil para unirte al grupo oficial.',
     signupTitle: 'Inscripción en 2 Pasos',
-    signupIntro: 'Únicamente el pago de la inscripción asegura la plaza. La prioridad para elegir bando sigue el orden de inscripción fehaciente (pago + AmonSul). Fecha límite: 30 de enero de 2027.',
-    step1Title: '1. Pago por Bizum + Aviso',
-    step1Price: '20€ por jugador (socios 15€)',
-    step1Desc: 'BIZUM a Matías Alejandro Sosa 613 018 609 (avisar por WhatsApp cuando se haga para llevar el control).',
-    copyPhoneBtn: 'Copiar 613 018 609',
-    copiedPhoneMsg: '¡Teléfono copiado!',
-    step2Title: '2. Inscripción en AmonSul y Lista',
-    step2Desc: 'Inscríbete en AmonSul y sube tu lista siguiendo el formato imagen de MESBG List Builder v2024.',
+    signupIntro: 'Únicamente el pago de la inscripción asegura la plaza. La prioridad para elegir bando sigue el orden de inscripción fehaciente (AmonSul + pago). Fecha límite: 30 de enero de 2027.',
+    step1Title: '1. Registro en AmonSul',
+    step1Desc: 'Inscríbete con tu pareja en AmonSul y carga vuestra lista en formato imagen.',
     amonsulBtn: 'Ir a AmonSul',
-    listBuilderBtn: 'Abrir List Builder v2024',
+    step2Title: '2. Pago por Bizum + Aviso',
+    step2Price: '20€ por jugador (socios 15€)',
+    step2Desc: 'Realiza el BIZUM a Matías Alejandro Sosa y avisa por WhatsApp al realizarlo para llevar el control.',
+    revealPhoneBtn: '👁️ Ver teléfono para Bizum',
+    copyPhoneBtn: 'Copiar teléfono',
+    copiedPhoneMsg: '¡Teléfono copiado!',
     rulesHeaderTitle: '3º TORNEO DE PAREJAS SAM VA LENTIN',
-    rulesOpenPdfBtn: 'Ver / Descargar Bases en PDF',
+    rulesOpenPdfBtn: 'Ver / Descargar PDF',
+    rulesIndexTitle: 'Índice rápido',
+    rulesBackToIndex: '⬆️ Índice',
     rulesMetaLines: [
       { label: 'FECHA:', value: '21 de febrero de 2027.' },
       { label: 'ORGANIZADORES:', value: 'Asociación Tessen' },
@@ -59,7 +63,7 @@ export const SAM_TRANSLATIONS = {
       { label: 'PLAZAS:', value: '20 parejas.' },
       { label: 'INSCRIPCIÓN:', value: '20€ por jugador (socios 15€). Únicamente el pago de la inscripción asegura la plaza. En caso de que el jugador no pueda asistir al evento, el importe de la inscripción no se devolverá a dicho jugador si ello produce un perjuicio económico a la organización.' },
       { label: '', value: 'El 75% de la recaudación irá destinada a premios. El 25% restante irá destinado a la compra de materiales para el torneo (como mesas, tapetes y escenografía).' },
-      { label: '', value: 'El pago se realizará mediante BIZUM a Matías Alejandro Sosa 613 018 609 (se ruega avisar por whatsapp cuando se haga para llevar el control).' },
+      { label: '', value: 'El pago se realizará mediante BIZUM a Matías Alejandro Sosa (se ruega avisar por whatsapp cuando se haga para llevar el control).', hasBizumReveal: true },
       { label: '', value: 'Además del pago deberán inscribirse a través de la web AmonSul: https://amonsul.netlify.app/mis-partidas' },
       { label: 'FECHA LÍMITE DE PAGO:', value: '30 de enero de 2027.' },
       { label: 'FECHA LÍMITE DE ENTREGA DE LISTAS:', value: '30 de enero de 2027.' }
@@ -68,7 +72,7 @@ export const SAM_TRANSLATIONS = {
     rulesSections: [
       {
         id: 'listas',
-        tab: '1.- LISTAS',
+        tab: '1. Listas',
         title: '1.- LISTAS:',
         paragraphs: [
           'Constará de dos fuerzas de 400 puntos, ambas deben pertenecer a la misma lista según las reglas del libro Matched Play 2025',
@@ -82,7 +86,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'horario',
-        tab: '2.- HORARIO',
+        tab: '2. Horario',
         title: '2.- HORARIO:',
         paragraphs: [
           '09:00h-09:15h Apertura de puertas y recepción de participantes.',
@@ -97,7 +101,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'escenarios',
-        tab: '3.- ESCENARIOS',
+        tab: '3. Escenarios',
         title: '3.- ESCENARIOS',
         paragraphs: [
           'Serán tres, escogidos entre los 6 mapas de parejas del viejo manual de Matched Play 2025 usando https://ningrael.github.io/CucharaLobelia'
@@ -105,7 +109,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'desarrollo',
-        tab: '4.- DESARROLLO',
+        tab: '4. Desarrollo',
         title: '4.- DESARROLLO DEL TORNEO',
         paragraphs: [
           'Los emparejamientos de primera ronda se realizarán por sorteo. A partir de la segunda ronda se mantendrá el sistema suizo.',
@@ -116,7 +120,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'puntuacion',
-        tab: '5.- PUNTUACIÓN',
+        tab: '5. Puntuación',
         title: '5.- PUNTUACIÓN:',
         paragraphs: [
           '- Victoria: 3 Puntos.',
@@ -128,7 +132,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'artistica',
-        tab: '6.- ARTÍSTICA',
+        tab: '6. Artística',
         title: '6.- Premios, trofeos y artística:',
         paragraphs: [
           'Los jugadores que lo deseen podrán participar en el concurso para elegir al Ejército mejor pintado y a la miniatura mejor pintada.',
@@ -139,7 +143,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'premios',
-        tab: '7.- PREMIOS',
+        tab: '7. Premios',
         title: '7.- PREMIOS:',
         paragraphs: [
           '• Pareja Campeona',
@@ -162,11 +166,11 @@ export const SAM_TRANSLATIONS = {
       { num: '05', title: 'Líder Conjunto y Punto de Ruptura', badge: 'En Partida', summary: 'El General de la Fuerza Primaria es el Líder (Leader) de todo el Ejército conjunto durante esa partida.', detail: 'El Punto de Ruptura (Breaking) se calcula siempre sobre el total de miniaturas del Ejército completo, no por fuerza individual.' }
     ],
     doublesScenariosBtn: 'Ver los 6 Mapas de Parejas',
-    rostersTitle: 'Parejas Participantes: Luz vs Oscuridad',
-    rostersSubtitle: 'Toca cualquier cuadrado para ver los miembros de la pareja y abrir su lista en PDF.',
+    rostersTitle: 'Parejas: Luz vs Oscuridad',
+    rostersSubtitle: 'Toca cualquier fila para ver los miembros y abrir su lista en PDF.',
     colLuz: '☀️ LUZ (10)',
     colOscuridad: '👁️ OSCURIDAD (10)',
-    colComodin: '⚖️ PAREJAS COMODÍN (2)',
+    colComodin: '⚖️ COMODINES (2)',
     comodinDesc: 'Jugarán con el bando que haga falta el día del torneo.',
     slotEmptyTitle: 'Plaza disponible',
     slotPendingMembers: 'Miembros por confirmar · Se publicarán tras el cierre del 30 de enero de 2027.',
@@ -182,20 +186,19 @@ export const SAM_TRANSLATIONS = {
     heroSubtitle: '21 de febrer de 2027 · Associació Tessen (Gavà, Barcelona)',
     heroMeta: '2 forces de 400 pts · 20 Parelles (10 Llum / 10 Foscor) + 2 Comodins · Tancament: 30 Gen 2027',
     homeCards: [
-      { id: 'rosters', icon: '🛡️', title: 'Parelles i Llistes (Llum vs Foscor)', desc: '10 Llum · 10 Foscor · 2 Comodins' },
+      { id: 'signup', icon: '📝', title: 'Inscripció & Com Arribar', desc: 'AmonSul, Bizum, Google Maps i QR' },
       { id: 'rules', icon: '📜', title: 'Reglament Oficial 2027', desc: 'Bases íntegres del torneig i descàrrega PDF' },
-      { id: 'signup', icon: '📝', title: 'Inscripció & Com Arribar', desc: 'Bizum, AmonSul, Google Maps i QR' },
-      { id: 'doubles', icon: '⚔️', title: 'Guia Regles de Parelles (2vs2)', desc: 'Doubles Events i escenaris oficials' }
+      { id: 'doubles', icon: '⚔️', title: 'Guia Regles de Parelles (2vs2)', desc: 'Doubles Events i escenaris oficials' },
+      { id: 'rosters', icon: '🛡️', title: 'Parelles i Llistes (Llum vs Foscor)', desc: '10 Llum · 10 Foscor · 2 Comodins' }
     ],
     nav: {
       home: 'Inici',
-      rosters: 'Parelles',
-      rules: 'Bases',
       signup: 'Inscripció',
-      doubles: '2vs2'
+      rules: 'Bases',
+      doubles: '2vs2',
+      rosters: 'Parelles'
     },
     viewFlyer: 'Veure cartell oficial 2027',
-    hideFlyer: 'Amagar cartell',
     venueTitle: 'Com arribar a la Seu',
     venueName: 'Associació Tessen (Gavà)',
     venueAddress: 'Rambla de Joaquim Vayreda, 31, Planta 2 · 08850 Gavà, Barcelona',
@@ -203,18 +206,20 @@ export const SAM_TRANSLATIONS = {
     qrTitle: 'Grup de WhatsApp del Torneig',
     qrDesc: 'Escaneja el codi QR amb el mòbil per unir-te al grup oficial.',
     signupTitle: 'Inscripció en 2 Passos',
-    signupIntro: 'Només el pagament de la inscripció assegura la plaça. La prioritat per triar bàndol segueix l’ordre d’inscripció fefaent (pagament + AmonSul). Data límit: 30 de gener de 2027.',
-    step1Title: '1. Pagament per Bizum + Avís',
-    step1Price: '20€ per jugador (socis 15€)',
-    step1Desc: 'BIZUM a Matías Alejandro Sosa 613 018 609 (es prega avisar per WhatsApp quan es faci per portar el control).',
-    copyPhoneBtn: 'Copiar 613 018 609',
-    copiedPhoneMsg: 'Telèfon copiat!',
-    step2Title: '2. Inscripció a AmonSul i Llista',
-    step2Desc: 'Inscriu-te a AmonSul i puja la llista seguint el format imatge de MESBG List Builder v2024.',
+    signupIntro: 'Només el pagament de la inscripció assegura la plaça. La prioritat per triar bàndol segueix l’ordre d’inscripció fefaent (AmonSul + pagament). Data límit: 30 de gener de 2027.',
+    step1Title: '1. Registre a AmonSul',
+    step1Desc: 'Inscriu-te amb la teva parella a AmonSul i puja la vostra llista en format imatge.',
     amonsulBtn: 'Anar a AmonSul',
-    listBuilderBtn: 'Obrir List Builder v2024',
+    step2Title: '2. Pagament per Bizum + Avís',
+    step2Price: '20€ per jugador (socis 15€)',
+    step2Desc: 'Fes el BIZUM a Matías Alejandro Sosa i avisa per WhatsApp en fer-ho per portar el control.',
+    revealPhoneBtn: '👁️ Veure telèfon per a Bizum',
+    copyPhoneBtn: 'Copiar telèfon',
+    copiedPhoneMsg: 'Telèfon copiat!',
     rulesHeaderTitle: '3r TORNEIG DE PARELLES SAM VA LENTIN',
-    rulesOpenPdfBtn: 'Veure / Descarregar Bases en PDF',
+    rulesOpenPdfBtn: 'Veure / Descarregar PDF',
+    rulesIndexTitle: 'Índex ràpid',
+    rulesBackToIndex: '⬆️ Índex',
     rulesMetaLines: [
       { label: 'DATA:', value: '21 de febrer de 2027.' },
       { label: 'ORGANITZADORS:', value: 'Associació Tessen' },
@@ -222,7 +227,7 @@ export const SAM_TRANSLATIONS = {
       { label: 'PLACES:', value: '20 parelles.' },
       { label: 'INSCRIPCIÓ:', value: '20€ per jugador (socis 15€). Únicament el pagament de la inscripció assegura la plaça. En cas que el jugador no pugui assistir a l’esdeveniment, l’import de la inscripció no es retornarà a aquest jugador si això produeix un perjudici econòmic a l’organització.' },
       { label: '', value: 'El 75% de la recaptació anirà destinada a premis. El 25% restant anirà destinat a la compra de materials per al torneig (com taules, tapets i escenografia).' },
-      { label: '', value: 'El pagament es realitzarà mitjançant BIZUM a Matías Alejandro Sosa 613 018 609 (es prega avisar per whatsapp quan es faci per portar el control).' },
+      { label: '', value: 'El pagament es realitzarà mitjançant BIZUM a Matías Alejandro Sosa (es prega avisar per whatsapp quan es faci per portar el control).', hasBizumReveal: true },
       { label: '', value: 'A més del pagament hauran d’inscriure’s a través del web AmonSul: https://amonsul.netlify.app/mis-partidas' },
       { label: 'DATA LÍMIT DE PAGAMENT:', value: '30 de gener de 2027.' },
       { label: 'DATA LÍMIT D’ENTREGA DE LLISTES:', value: '30 de gener de 2027.' }
@@ -231,7 +236,7 @@ export const SAM_TRANSLATIONS = {
     rulesSections: [
       {
         id: 'listas',
-        tab: '1.- LLISTES',
+        tab: '1. Llistes',
         title: '1.- LLISTES:',
         paragraphs: [
           'Constarà de dues forces de 400 punts, ambdues han de pertànyer a la mateixa llista segons les regles del llibre Matched Play 2025',
@@ -245,7 +250,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'horario',
-        tab: '2.- HORARI',
+        tab: '2. Horari',
         title: '2.- HORARI:',
         paragraphs: [
           '09:00h-09:15h Obertura de portes i recepció de participants.',
@@ -260,7 +265,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'escenarios',
-        tab: '3.- ESCENARIS',
+        tab: '3. Escenaris',
         title: '3.- ESCENARIS',
         paragraphs: [
           'Seran tres, escollits entre els 6 mapes de parelles del vell manual de Matched Play 2025 usant https://ningrael.github.io/CucharaLobelia'
@@ -268,7 +273,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'desarrollo',
-        tab: '4.- DESENVOLUPAMENT',
+        tab: '4. Desenvolupament',
         title: '4.- DESENVOLUPAMENT DEL TORNEIG',
         paragraphs: [
           'Els emparellaments de primera ronda es realitzaran per sorteig. A partir de la segona ronda es mantindrà el sistema suís.',
@@ -279,7 +284,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'puntuacion',
-        tab: '5.- PUNTUACIÓ',
+        tab: '5. Puntuació',
         title: '5.- PUNTUACIÓ:',
         paragraphs: [
           '- Victòria: 3 Punts.',
@@ -291,7 +296,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'artistica',
-        tab: '6.- ARTÍSTICA',
+        tab: '6. Artística',
         title: '6.- Premis, trofeus i artística:',
         paragraphs: [
           'Els jugadors que ho desitgin podran participar en el concurs per triar l’Exèrcit millor pintat i la miniatura millor pintada.',
@@ -302,7 +307,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'premios',
-        tab: '7.- PREMIS',
+        tab: '7. Premis',
         title: '7.- PREMIS:',
         paragraphs: [
           '• Parella Campiona',
@@ -325,11 +330,11 @@ export const SAM_TRANSLATIONS = {
       { num: '05', title: 'Líder Conjunt i Punt de Ruptura', badge: 'En Partida', summary: 'El General de la Força Primària és el Líder (Leader) de tot l’Exèrcit conjunt durant aquella partida.', detail: 'El Punt de Ruptura (Breaking) es calcula sempre sobre el total de miniatures de l’Exèrcit complet, no per força individual.' }
     ],
     doublesScenariosBtn: 'Veure els 6 Mapes de Parelles',
-    rostersTitle: 'Parelles Participants: Llum vs Foscor',
-    rostersSubtitle: 'Toca qualsevol quadrat per veure els membres de la parella i obrir la llista en PDF.',
+    rostersTitle: 'Parelles: Llum vs Foscor',
+    rostersSubtitle: 'Toca qualsevol fila per veure els membres i obrir la llista en PDF.',
     colLuz: '☀️ LLUM (10)',
     colOscuridad: '👁️ FOSCOR (10)',
-    colComodin: '⚖️ PARELLES COMODÍ (2)',
+    colComodin: '⚖️ COMODINS (2)',
     comodinDesc: 'Jugaran amb el bàndol que calgui el dia del torneig.',
     slotEmptyTitle: 'Plaça disponible',
     slotPendingMembers: 'Membres per confirmar · Es publicaran després del tancament del 30 de gener de 2027.',
@@ -345,20 +350,19 @@ export const SAM_TRANSLATIONS = {
     heroSubtitle: 'February 21, 2027 · Asociación Tessen (Gavà, Barcelona)',
     heroMeta: '2 × 400 pts forces · 20 Teams (10 Good / 10 Evil) + 2 Wildcards · Deadline: Jan 30, 2027',
     homeCards: [
-      { id: 'rosters', icon: '🛡️', title: 'Teams & Lists (Good vs Evil)', desc: '10 Good · 10 Evil · 2 Wildcards' },
+      { id: 'signup', icon: '📝', title: 'Registration & Venue', desc: 'AmonSul, Bizum, Google Maps & QR' },
       { id: 'rules', icon: '📜', title: 'Official Rules 2027', desc: 'Full tournament rules & PDF download' },
-      { id: 'signup', icon: '📝', title: 'Registration & Venue', desc: 'Bizum, AmonSul, Google Maps & QR' },
-      { id: 'doubles', icon: '⚔️', title: 'Doubles Rules Guide (2v2)', desc: 'Doubles Events & official scenarios' }
+      { id: 'doubles', icon: '⚔️', title: 'Doubles Rules Guide (2v2)', desc: 'Doubles Events & official scenarios' },
+      { id: 'rosters', icon: '🛡️', title: 'Teams & Lists (Good vs Evil)', desc: '10 Good · 10 Evil · 2 Wildcards' }
     ],
     nav: {
       home: 'Home',
-      rosters: 'Teams',
-      rules: 'Rules',
       signup: 'Sign Up',
-      doubles: '2v2'
+      rules: 'Rules',
+      doubles: '2v2',
+      rosters: 'Teams'
     },
     viewFlyer: 'View official 2027 flyer',
-    hideFlyer: 'Hide flyer',
     venueTitle: 'How to Get to the Venue',
     venueName: 'Asociación Tessen (Gavà)',
     venueAddress: 'Rambla de Joaquim Vayreda, 31, 2nd Floor · 08850 Gavà, Barcelona',
@@ -366,18 +370,20 @@ export const SAM_TRANSLATIONS = {
     qrTitle: 'Tournament WhatsApp Group',
     qrDesc: 'Scan the QR code with your phone camera to join the official players group.',
     signupTitle: '2-Step Registration',
-    signupIntro: 'Only payment secures a spot. Alignment priority follows strict order of completed registration (payment + AmonSul). Deadline: January 30, 2027.',
-    step1Title: '1. Bizum Payment + Notice',
-    step1Price: '€20 per player (€15 members)',
-    step1Desc: 'BIZUM to Matías Alejandro Sosa 613 018 609 (please notify via WhatsApp upon payment).',
-    copyPhoneBtn: 'Copy 613 018 609',
-    copiedPhoneMsg: 'Phone copied!',
-    step2Title: '2. AmonSul Entry & List',
-    step2Desc: 'Register on AmonSul and upload your list using the image format generated by MESBG List Builder v2024.',
+    signupIntro: 'Only payment secures a spot. Alignment priority follows strict order of completed registration (AmonSul + payment). Deadline: January 30, 2027.',
+    step1Title: '1. AmonSul Registration',
+    step1Desc: 'Register your team on AmonSul and upload your army list in image format.',
     amonsulBtn: 'Go to AmonSul',
-    listBuilderBtn: 'Open List Builder v2024',
+    step2Title: '2. Bizum Payment + Notice',
+    step2Price: '€20 per player (€15 members)',
+    step2Desc: 'Send BIZUM to Matías Alejandro Sosa and notify via WhatsApp upon payment.',
+    revealPhoneBtn: '👁️ Reveal Bizum phone',
+    copyPhoneBtn: 'Copy phone',
+    copiedPhoneMsg: 'Phone copied!',
     rulesHeaderTitle: '3RD SAM VA LENTIN DOUBLES TOURNAMENT',
-    rulesOpenPdfBtn: 'View / Download Rules PDF',
+    rulesOpenPdfBtn: 'View / Download PDF',
+    rulesIndexTitle: 'Quick Index',
+    rulesBackToIndex: '⬆️ Index',
     rulesMetaLines: [
       { label: 'DATE:', value: 'February 21, 2027.' },
       { label: 'ORGANIZERS:', value: 'Asociación Tessen' },
@@ -385,7 +391,7 @@ export const SAM_TRANSLATIONS = {
       { label: 'SLOTS:', value: '20 teams.' },
       { label: 'ENTRY FEE:', value: '€20 per player (€15 members). Only payment secures a spot. If a player cannot attend, the fee will not be refunded if it causes economic harm to the organization.' },
       { label: '', value: '75% of proceeds will go to prizes. The remaining 25% will go to purchasing tournament materials (tables, mats, and terrain).' },
-      { label: '', value: 'Payment via BIZUM to Matías Alejandro Sosa 613 018 609 (please notify via WhatsApp when sent).' },
+      { label: '', value: 'Payment via BIZUM to Matías Alejandro Sosa (please notify via WhatsApp when sent).', hasBizumReveal: true },
       { label: '', value: 'In addition to payment, players must register via AmonSul: https://amonsul.netlify.app/mis-partidas' },
       { label: 'PAYMENT DEADLINE:', value: 'January 30, 2027.' },
       { label: 'LIST SUBMISSION DEADLINE:', value: 'January 30, 2027.' }
@@ -394,7 +400,7 @@ export const SAM_TRANSLATIONS = {
     rulesSections: [
       {
         id: 'listas',
-        tab: '1.- LISTS',
+        tab: '1. Lists',
         title: '1.- ARMY LISTS:',
         paragraphs: [
           'It will consist of two 400-point forces; both must belong to the same army list under the Matched Play 2025 book rules.',
@@ -408,7 +414,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'horario',
-        tab: '2.- SCHEDULE',
+        tab: '2. Schedule',
         title: '2.- SCHEDULE:',
         paragraphs: [
           '09:00h-09:15h Doors open and player check-in.',
@@ -423,7 +429,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'escenarios',
-        tab: '3.- SCENARIOS',
+        tab: '3. Scenarios',
         title: '3.- SCENARIOS',
         paragraphs: [
           'Three scenarios, chosen from the 6 doubles maps of the Matched Play 2025 manual using https://ningrael.github.io/CucharaLobelia'
@@ -431,7 +437,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'desarrollo',
-        tab: '4.- STRUCTURE',
+        tab: '4. Structure',
         title: '4.- TOURNAMENT STRUCTURE',
         paragraphs: [
           'Round 1 pairings will be by random draw. From Round 2 onwards, Swiss system will be used.',
@@ -442,7 +448,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'puntuacion',
-        tab: '5.- SCORING',
+        tab: '5. Scoring',
         title: '5.- SCORING:',
         paragraphs: [
           '- Win: 3 Points.',
@@ -454,7 +460,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'artistica',
-        tab: '6.- HOBBY',
+        tab: '6. Hobby',
         title: '6.- Awards, trophies & hobby:',
         paragraphs: [
           'Players who wish may enter the contest for Best Painted Army and Best Painted Miniature.',
@@ -465,7 +471,7 @@ export const SAM_TRANSLATIONS = {
       },
       {
         id: 'premios',
-        tab: '7.- AWARDS',
+        tab: '7. Awards',
         title: '7.- AWARDS:',
         paragraphs: [
           '• Champion Team',
@@ -488,11 +494,11 @@ export const SAM_TRANSLATIONS = {
       { num: '05', title: 'Joint Leader & Breaking Point', badge: 'In Game', summary: 'The General of the Primary Force is considered the Leader of the entire combined Army for that game.', detail: 'The Break Point is always calculated across the entire combined Army, not per individual force.' }
     ],
     doublesScenariosBtn: 'View the 6 Doubles Scenarios',
-    rostersTitle: 'Participating Teams: Good vs Evil',
-    rostersSubtitle: 'Tap any square to view the team members and open their army list PDF.',
+    rostersTitle: 'Teams: Good vs Evil',
+    rostersSubtitle: 'Tap any row to view the team members and open their army list PDF.',
     colLuz: '☀️ GOOD (10)',
     colOscuridad: '👁️ EVIL (10)',
-    colComodin: '⚖️ WILDCARD TEAMS (2)',
+    colComodin: '⚖️ WILDCARDS (2)',
     comodinDesc: 'Will play whichever alignment is needed on tournament day.',
     slotEmptyTitle: 'Available slot',
     slotPendingMembers: 'Members TBD · Will be published after January 30, 2027.',

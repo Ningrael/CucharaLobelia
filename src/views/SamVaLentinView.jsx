@@ -36,10 +36,10 @@ export default function SamVaLentinView() {
 
   const navItems = [
     { id: 'home', label: t.nav.home, icon: '🏠' },
-    { id: 'rosters', label: t.nav.rosters, icon: '🛡️' },
-    { id: 'rules', label: t.nav.rules, icon: '📜' },
     { id: 'signup', label: t.nav.signup, icon: '📝' },
-    { id: 'doubles', label: t.nav.doubles, icon: '⚔️' }
+    { id: 'rules', label: t.nav.rules, icon: '📜' },
+    { id: 'doubles', label: t.nav.doubles, icon: '⚔️' },
+    { id: 'rosters', label: t.nav.rosters, icon: '🛡️' }
   ];
 
   return (
