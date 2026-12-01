@@ -26,9 +26,19 @@ export default function Home({ setView, onOpenAbout, onOpenLegal, onOpenBugRepor
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
             <img
-              src="/CucharaLobelia/sam-va-lentin-2027/logo-sam-anillo.png"
+              src="/CucharaLobelia/sam-va-lentin-2027/sam-badge.png"
               alt="Sam Va Lentín 2027"
-              style={{ width: '44px', height: '44px', objectFit: 'contain', flexShrink: 0, filter: 'drop-shadow(0 0 6px var(--gold-glow))' }}
+              style={{
+                width: '50px',
+                height: '50px',
+                objectFit: 'contain',
+                flexShrink: 0,
+                padding: '4px',
+                borderRadius: '12px',
+                background: 'rgba(203, 161, 53, 0.1)',
+                border: '1px solid rgba(203, 161, 53, 0.35)',
+                filter: 'drop-shadow(0 0 6px var(--gold-glow))'
+              }}
             />
             <div style={{ minWidth: 0 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
