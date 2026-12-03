@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lobelia-pwa-v19-2027-rossos';
+const CACHE_NAME = 'lobelia-pwa-v20-2027-victori';
 
 self.addEventListener('install', () => {
   self.skipWaiting();

@@ -30,4 +30,6 @@ export const SAM_2027_OSCURIDAD = createSlots('osc', 'oscuridad', 10, {
   3: { teamName: 'Rossos' }
 });
 
-export const SAM_2027_COMODINES = createSlots('com', 'comodin', 2);
+export const SAM_2027_COMODINES = createSlots('com', 'comodin', 2, {
+  1: { teamName: 'victORI for victory' }
+});
