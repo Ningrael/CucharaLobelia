@@ -72,7 +72,7 @@ export default function SamVaLentinView() {
       <main role="main">
         {section === 'home' && <SamHeroSection t={t} onNavigate={navigateTo} />}
         {section === 'rosters' && <SamRostersShowcase t={t} lang={lang} />}
-        {section === 'rules' && <SamRulesTabs t={t} rulesPdfUrl={SAM_EVENT_CONFIG.rulesPdfUrl} lang={lang} />}
+        {section === 'rules' && <SamRulesTabs t={t} rulesPdfUrl={SAM_EVENT_CONFIG.rulesPdfByLang[lang] || SAM_EVENT_CONFIG.rulesPdfUrl} lang={lang} />}
         {section === 'signup' && <SamVenueAndSignup t={t} config={SAM_EVENT_CONFIG} />}
         {section === 'doubles' && <SamDoublesInfographics t={t} scenariosUrl={SAM_EVENT_CONFIG.scenariosUrl} />}
       </main>

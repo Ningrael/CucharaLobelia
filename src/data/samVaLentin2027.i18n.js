@@ -7,7 +7,12 @@ export const SAM_EVENT_CONFIG = {
   bizumCodes: [54, 49, 51, 32, 48, 49, 56, 32, 54, 48, 57],
   amonsulUrl: 'https://amonsul.netlify.app/detalle-evento/1321',
   scenariosUrl: 'https://ningrael.github.io/CucharaLobelia',
-  rulesPdfUrl: '/CucharaLobelia/sam-va-lentin-2027/Bases_Sam_Va_Lentin_2027.pdf'
+  rulesPdfUrl: '/CucharaLobelia/sam-va-lentin-2027/Bases_Sam_Va_Lentin_2027.pdf',
+  rulesPdfByLang: {
+    es: '/CucharaLobelia/sam-va-lentin-2027/Bases_Sam_Va_Lentin_2027.pdf',
+    ca: '/CucharaLobelia/sam-va-lentin-2027/Bases_Sam_Va_Lentin_2027_CA.pdf',
+    en: '/CucharaLobelia/sam-va-lentin-2027/Bases_Sam_Va_Lentin_2027_EN.pdf'
+  }
 };
 
 export function decodeBizumPhone() {
