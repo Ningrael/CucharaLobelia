@@ -26,7 +26,8 @@ export const SAM_2027_LUZ = createSlots('luz', 'luz', 10, {
 
 export const SAM_2027_OSCURIDAD = createSlots('osc', 'oscuridad', 10, {
   1: { teamName: 'Casa herrero' },
-  2: { teamName: 'Lleida Hobbits' }
+  2: { teamName: 'Lleida Hobbits' },
+  3: { teamName: 'Rossos' }
 });
 
 export const SAM_2027_COMODINES = createSlots('com', 'comodin', 2);
