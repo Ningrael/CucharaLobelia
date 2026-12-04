@@ -21,13 +21,15 @@ function createSlots(prefix, alignment, count, presetTeams = {}) {
 
 export const SAM_2027_LUZ = createSlots('luz', 'luz', 10, {
   1: { teamName: 'EnanosPeroAltos' },
-  2: { teamName: 'El-lerdin y Gil-pollas' }
+  2: { teamName: 'El-lerdin y Gil-pollas' },
+  3: { teamName: 'Lleida Hobbits 2' },
+  4: { teamName: 'Tessen 1' }
 });
 
 export const SAM_2027_OSCURIDAD = createSlots('osc', 'oscuridad', 10, {
   1: { teamName: 'Casa herrero' },
   2: { teamName: 'Lleida Hobbits' },
-  3: { teamName: 'Rossos' }
+  3: { teamName: 'Los rossos' }
 });
 
 export const SAM_2027_COMODINES = createSlots('com', 'comodin', 2, {
